@@ -1,4 +1,4 @@
-FROM node:20-alpine AS frontend
+FROM node:24-alpine AS frontend
 WORKDIR /build
 COPY package.json package-lock.json* ./
 RUN npm ci --prefer-offline

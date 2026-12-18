@@ -53,7 +53,7 @@ def _rate_limited(ip: str) -> bool:
 async def setup_page(request: Request):
     if is_setup_done():
         return RedirectResponse("/login", status_code=302)
-    return _templates.TemplateResponse("setup.html", {"request": request, "version": APP_VERSION})
+    return _templates.TemplateResponse(request, "setup.html", {"version": APP_VERSION})
 
 
 @router.post("/setup")
@@ -73,7 +73,7 @@ async def login_page(request: Request):
         return RedirectResponse("/setup", status_code=302)
     if is_session_valid(request.cookies.get("session")):
         return RedirectResponse("/", status_code=302)
-    return _templates.TemplateResponse("login.html", {"request": request, "version": APP_VERSION})
+    return _templates.TemplateResponse(request, "login.html", {"version": APP_VERSION})
 
 
 @router.post("/login")
