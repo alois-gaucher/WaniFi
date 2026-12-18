@@ -136,7 +136,7 @@ Open `http://<docker-host>:4444` in a browser.
 ```yaml
 services:
   wanifi:
-    image: ghcr.io/thehef/wanifi:latest
+    image: ghcr.io/alois-gaucher/wanifi:latest
     container_name: wanifi
     restart: unless-stopped
     ports:
@@ -247,7 +247,7 @@ The agent is a lightweight container you deploy on **other machines** in your ne
 ```yaml
 services:
   wanifi-agent:
-    image: ghcr.io/thehef/wanifi-agent:latest
+    image: ghcr.io/alois-gaucher/wanifi-agent:latest
     container_name: wanifi-agent
     hostname: my-server          # shown in WaniFi UI — set to something recognisable
     restart: unless-stopped
