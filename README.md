@@ -125,7 +125,7 @@ Failover and restored notifications include live metrics: active WAN name, IP, l
 ```bash
 mkdir wanifi && cd wanifi
 mkdir -p data
-curl -O https://raw.githubusercontent.com/TheHef/WaniFI/main/compose.yaml
+curl -O https://raw.githubusercontent.com/alois-gaucher/WaniFi/main/compose.yaml
 docker compose up -d
 ```
 
@@ -273,7 +273,7 @@ Every state change, rule firing, error, and manual action is logged with a times
 ## Building from source
 
 ```bash
-git clone https://github.com/TheHef/WaniFI.git
+git clone https://github.com/alois-gaucher/WaniFi.git
 cd WaniFI
 docker build -t wanifi:local .
 ```

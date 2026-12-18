@@ -1378,13 +1378,13 @@ window.app = function () {
     cliSnippet() {
       const url = window.location.origin;
       const extra = this.keyMode === 'full' ? ' \\\n  --privileged \\\n  --pid host' : '';
-      return `docker run -d \\\n  --name wanifi-agent \\\n  -e WANIFI_URL=${url} \\\n  -e AGENT_API_KEY=${this.newAgentKey} \\\n  -v /var/run/docker.sock:/var/run/docker.sock${extra} \\\n  --restart unless-stopped \\\n  ghcr.io/thehef/wanifi-agent:latest`;
+      return `docker run -d \\\n  --name wanifi-agent \\\n  -e WANIFI_URL=${url} \\\n  -e AGENT_API_KEY=${this.newAgentKey} \\\n  -v /var/run/docker.sock:/var/run/docker.sock${extra} \\\n  --restart unless-stopped \\\n  ghcr.io/alois-gaucher/wanifi-agent:latest`;
     },
 
     composeSnippet() {
       const url = window.location.origin;
       const extra = this.keyMode === 'full' ? '\n    privileged: true\n    pid: host' : '';
-      return `services:\n  wanifi-agent:\n    image: ghcr.io/thehef/wanifi-agent:latest\n    environment:\n      - WANIFI_URL=${url}\n      - AGENT_API_KEY=${this.newAgentKey}\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock${extra}\n    restart: unless-stopped`;
+      return `services:\n  wanifi-agent:\n    image: ghcr.io/alois-gaucher/wanifi-agent:latest\n    environment:\n      - WANIFI_URL=${url}\n      - AGENT_API_KEY=${this.newAgentKey}\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock${extra}\n    restart: unless-stopped`;
     },
 
     copyKey() {
