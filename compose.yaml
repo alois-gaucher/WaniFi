@@ -1,6 +1,6 @@
 services:
   wanifi:
-    image: ghcr.io/thehef/wanifi:dev
+    image: ghcr.io/alois-gaucher/wanifi:latest
     container_name: wanifi
     restart: unless-stopped
     ports:
