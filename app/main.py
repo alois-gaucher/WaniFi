@@ -107,10 +107,7 @@ def _shell(request: Request):
     redirect = require_auth_redirect(request)
     if redirect:
         return redirect
-    resp = templates.TemplateResponse(
-        "app.html",
-        {"request": request, "version": APP_VERSION},
-    )
+    resp = templates.TemplateResponse(request, "app.html", {"version": APP_VERSION})
     resp.headers["Cache-Control"] = "no-store"
     return resp
 
