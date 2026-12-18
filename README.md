@@ -125,7 +125,7 @@ Failover and restored notifications include live metrics: active WAN name, IP, l
 ```bash
 mkdir wanifi && cd wanifi
 mkdir -p data
-curl -O https://raw.githubusercontent.com/TheHef/WaniFI/main/compose.yaml
+curl -O https://raw.githubusercontent.com/alois-gaucher/WaniFi/main/compose.yaml
 docker compose up -d
 ```
 
@@ -136,7 +136,7 @@ Open `http://<docker-host>:4444` in a browser.
 ```yaml
 services:
   wanifi:
-    image: ghcr.io/thehef/wanifi:latest
+    image: ghcr.io/alois-gaucher/wanifi:latest
     container_name: wanifi
     restart: unless-stopped
     ports:
@@ -247,7 +247,7 @@ The agent is a lightweight container you deploy on **other machines** in your ne
 ```yaml
 services:
   wanifi-agent:
-    image: ghcr.io/thehef/wanifi-agent:latest
+    image: ghcr.io/alois-gaucher/wanifi-agent:latest
     container_name: wanifi-agent
     hostname: my-server          # shown in WaniFi UI — set to something recognisable
     restart: unless-stopped
@@ -273,7 +273,7 @@ Every state change, rule firing, error, and manual action is logged with a times
 ## Building from source
 
 ```bash
-git clone https://github.com/TheHef/WaniFI.git
+git clone https://github.com/alois-gaucher/WaniFi.git
 cd WaniFI
 docker build -t wanifi:local .
 ```
