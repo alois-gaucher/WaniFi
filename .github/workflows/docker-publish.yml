@@ -4,6 +4,10 @@ on:
   push:
     branches: [main, dev]
     tags: ['v*']
+  # Merges done by the auto-merge bot do not start a push run.
+  # This weekly run publishes the merged Dependabot updates.
+  schedule:
+    - cron: '0 4 * * 4'
   workflow_dispatch:
 
 env:
