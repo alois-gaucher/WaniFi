@@ -10,6 +10,12 @@ on:
     - cron: '0 4 * * 4'
   workflow_dispatch:
 
+# Only one publish per ref at a time. A newer run cancels an older one,
+# so the latest tag cannot go back to an older commit.
+concurrency:
+  group: docker-publish-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository_owner }}/wanifi
